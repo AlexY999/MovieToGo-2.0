@@ -1,7 +1,7 @@
 import UIKit
 import SwiftUI
 
-class ViewController: UIViewController {
+class MoviesViewController: UIViewController {
 
     @IBOutlet private weak var collectionView: UICollectionView!
 
@@ -27,8 +27,6 @@ class ViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        navigationController?.setNavigationBarHidden(false, animated: animated)
-        navigationController?.navigationBar.prefersLargeTitles = false
 
         collectionView.reloadData()
     }
@@ -104,10 +102,11 @@ class ViewController: UIViewController {
         favoritesButton.tintColor = .appFavorite
         favoritesButton.addTarget(self, action: #selector(openFavorites), for: .touchUpInside)
         favoritesButton.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            favoritesButton.widthAnchor.constraint(equalToConstant: 24),
-            favoritesButton.heightAnchor.constraint(equalToConstant: 24)
-        ])
+        let favWidthConstraint = favoritesButton.widthAnchor.constraint(equalToConstant: 24)
+        let favHeightConstraint = favoritesButton.heightAnchor.constraint(equalToConstant: 24)
+        favWidthConstraint.priority = .defaultHigh
+        favHeightConstraint.priority = .defaultHigh
+        NSLayoutConstraint.activate([favWidthConstraint, favHeightConstraint])
         let favoritesBarButton = UIBarButtonItem(customView: favoritesButton)
 
         let searchImageView = UIImageView(image: UIImage(named: "search")?.withRenderingMode(.alwaysTemplate))
@@ -123,11 +122,15 @@ class ViewController: UIViewController {
         searchButtonView.addSubview(searchImageView)
         searchButtonView.addTarget(self, action: #selector(openSearch), for: .touchUpInside)
         searchButtonView.translatesAutoresizingMaskIntoConstraints = false
+        let searchWidthConstraint = searchButtonView.widthAnchor.constraint(equalToConstant: 24)
+        let searchHeightConstraint = searchButtonView.heightAnchor.constraint(equalToConstant: 24)
+        searchWidthConstraint.priority = .defaultHigh
+        searchHeightConstraint.priority = .defaultHigh
         NSLayoutConstraint.activate([
             searchImageView.centerXAnchor.constraint(equalTo: searchButtonView.centerXAnchor),
             searchImageView.centerYAnchor.constraint(equalTo: searchButtonView.centerYAnchor),
-            searchButtonView.widthAnchor.constraint(equalToConstant: 24),
-            searchButtonView.heightAnchor.constraint(equalToConstant: 24)
+            searchWidthConstraint,
+            searchHeightConstraint
         ])
         let searchButton = UIBarButtonItem(customView: searchButtonView)
 
@@ -145,11 +148,15 @@ class ViewController: UIViewController {
         themeButtonView.addSubview(themeImageView)
         themeButtonView.addTarget(self, action: #selector(toggleTheme), for: .touchUpInside)
         themeButtonView.translatesAutoresizingMaskIntoConstraints = false
+        let themeWidthConstraint = themeButtonView.widthAnchor.constraint(equalToConstant: 24)
+        let themeHeightConstraint = themeButtonView.heightAnchor.constraint(equalToConstant: 24)
+        themeWidthConstraint.priority = .defaultHigh
+        themeHeightConstraint.priority = .defaultHigh
         NSLayoutConstraint.activate([
             themeImageView.centerXAnchor.constraint(equalTo: themeButtonView.centerXAnchor),
             themeImageView.centerYAnchor.constraint(equalTo: themeButtonView.centerYAnchor),
-            themeButtonView.widthAnchor.constraint(equalToConstant: 24),
-            themeButtonView.heightAnchor.constraint(equalToConstant: 24)
+            themeWidthConstraint,
+            themeHeightConstraint
         ])
         let themeSwitcherButton = UIBarButtonItem(customView: themeButtonView)
 
@@ -213,7 +220,7 @@ class ViewController: UIViewController {
     }
 }
 
-extension ViewController: UICollectionViewDataSource {
+extension MoviesViewController: UICollectionViewDataSource {
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return 0
@@ -243,7 +250,7 @@ extension ViewController: UICollectionViewDataSource {
     }
 }
 
-extension ViewController: UICollectionViewDelegate {
+extension MoviesViewController: UICollectionViewDelegate {
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let threshold: CGFloat = -80
@@ -268,7 +275,7 @@ extension ViewController: UICollectionViewDelegate {
     }
 }
 
-extension ViewController: TopRatedViewModelDelegate {
+extension MoviesViewController: TopRatedViewModelDelegate {
 
     func didLoadMovies() {
         LoadingOverlay.shared.hide()
@@ -308,7 +315,7 @@ extension ViewController: TopRatedViewModelDelegate {
     }
 }
 
-extension ViewController: PaginationViewDelegate {
+extension MoviesViewController: PaginationViewDelegate {
 
     func paginationView(_ view: PaginationView, didSelectPage page: Int) {
         showLoadingIndicator()

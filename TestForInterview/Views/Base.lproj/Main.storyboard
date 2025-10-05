@@ -9,10 +9,10 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Movies View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="TestForInterview" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="MoviesViewController" customModule="TestForInterview" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -114,7 +114,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-collection">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <rect key="frame" x="0.0" y="315" width="393" height="413"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="favorites-layout">
                                     <size key="itemSize" width="128" height="128"/>
@@ -125,26 +125,28 @@
                                 <cells/>
                             </collectionView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No favorites yet" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-empty-label">
-                                <rect key="frame" x="124.66666666666669" y="413" width="144" height="26"/>
+                                <rect key="frame" x="132" y="415.33333333333331" width="129.33333333333337" height="21.666666666666686"/>
                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="18"/>
                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-loading">
-                                <rect key="frame" x="178" y="400.66666666666669" width="37" height="51"/>
+                                <rect key="frame" x="178" y="407.66666666666669" width="37" height="37"/>
                                 <color key="color" systemColor="systemGrayColor"/>
                             </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="favorites-safe-area"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="favorites-collection" firstAttribute="top" secondItem="favorites-safe-area" secondAttribute="top" id="22f-fU-Wkd"/>
+                            <constraint firstAttribute="bottom" secondItem="favorites-collection" secondAttribute="bottom" id="favorites-collection-bottom"/>
                             <constraint firstItem="favorites-collection" firstAttribute="leading" secondItem="favorites-view" secondAttribute="leading" id="favorites-collection-leading"/>
                             <constraint firstAttribute="trailing" secondItem="favorites-collection" secondAttribute="trailing" id="favorites-collection-trailing"/>
-                            <constraint firstAttribute="bottom" secondItem="favorites-collection" secondAttribute="bottom" id="favorites-collection-bottom"/>
                             <constraint firstItem="favorites-empty-label" firstAttribute="centerX" secondItem="favorites-view" secondAttribute="centerX" id="favorites-empty-centerX"/>
                             <constraint firstItem="favorites-empty-label" firstAttribute="centerY" secondItem="favorites-view" secondAttribute="centerY" id="favorites-empty-centerY"/>
                             <constraint firstItem="favorites-loading" firstAttribute="centerX" secondItem="favorites-view" secondAttribute="centerX" id="favorites-loading-centerX"/>
                             <constraint firstItem="favorites-loading" firstAttribute="centerY" secondItem="favorites-view" secondAttribute="centerY" id="favorites-loading-centerY"/>
+                            <constraint firstItem="favorites-safe-area" firstAttribute="bottom" secondItem="favorites-collection" secondAttribute="bottom" id="kGR-gb-koA"/>
                         </constraints>
                     </view>
                     <connections>
