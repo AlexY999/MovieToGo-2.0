@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TmP-HT-iKV">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="TestForInterview" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="0EZ-y4-VlE">
+                                <rect key="frame" x="0.0" y="172" width="393" height="680"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="zdp-QM-3wU">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="0EZ-y4-VlE" secondAttribute="trailing" id="3Sm-Em-QrS"/>
+                            <constraint firstAttribute="bottom" secondItem="0EZ-y4-VlE" secondAttribute="bottom" id="c3g-Kg-447"/>
+                            <constraint firstItem="0EZ-y4-VlE" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="xRg-m6-fbK"/>
+                            <constraint firstItem="0EZ-y4-VlE" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="zlU-Dk-JN7"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="sce-4n-auR"/>
+                    <connections>
+                        <outlet property="collectionView" destination="0EZ-y4-VlE" id="FM4-f4-jYJ"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="866.41221374045801" y="-6.3380281690140849"/>
+        </scene>
+        <!--Search View Controller-->
+        <scene sceneID="search-scene">
+            <objects>
+                <viewController storyboardIdentifier="SearchViewController" id="search-vc" customClass="SearchViewController" customModule="TestForInterview" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="search-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="Search" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="HXE-eM-3N2">
+                                <rect key="frame" x="16" y="130" width="361" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="Ykf-a3-yFa"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search results (3)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mjl-2y-tGh">
+                                <rect key="frame" x="16" y="196" width="136" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="search-collection">
+                                <rect key="frame" x="0.0" y="221" width="393" height="631"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="search-layout">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="search-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="mjl-2y-tGh" firstAttribute="leading" secondItem="search-safe-area" secondAttribute="leading" constant="16" id="1mB-U5-rvb"/>
+                            <constraint firstItem="search-safe-area" firstAttribute="trailing" secondItem="HXE-eM-3N2" secondAttribute="trailing" constant="16" id="5ZS-aL-uuL"/>
+                            <constraint firstItem="HXE-eM-3N2" firstAttribute="top" secondItem="search-safe-area" secondAttribute="top" constant="12" id="BFS-ZH-3di"/>
+                            <constraint firstItem="search-collection" firstAttribute="top" secondItem="mjl-2y-tGh" secondAttribute="bottom" constant="4" id="HUz-5J-dZL"/>
+                            <constraint firstItem="HXE-eM-3N2" firstAttribute="leading" secondItem="search-safe-area" secondAttribute="leading" constant="16" id="JCJ-1M-1Tf"/>
+                            <constraint firstAttribute="bottom" secondItem="search-collection" secondAttribute="bottom" id="search-bottom"/>
+                            <constraint firstItem="search-collection" firstAttribute="leading" secondItem="search-view" secondAttribute="leading" id="search-leading"/>
+                            <constraint firstAttribute="trailing" secondItem="search-collection" secondAttribute="trailing" id="search-trailing"/>
+                            <constraint firstItem="mjl-2y-tGh" firstAttribute="top" secondItem="HXE-eM-3N2" secondAttribute="bottom" constant="16" id="yF3-35-zr0"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="collectionView" destination="search-collection" id="search-outlet"/>
+                        <outlet property="resultsLabel" destination="mjl-2y-tGh" id="results-label-outlet"/>
+                        <outlet property="searchTextField" destination="HXE-eM-3N2" id="search-textfield-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="search-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="-6.3380281690140849"/>
+        </scene>
+        <!--Favorites View Controller-->
+        <scene sceneID="favorites-scene">
+            <objects>
+                <viewController storyboardIdentifier="FavoritesViewController" id="favorites-vc" customClass="FavoritesViewController" customModule="TestForInterview" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="favorites-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-collection">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="favorites-layout">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No favorites yet" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-empty-label">
+                                <rect key="frame" x="124.66666666666669" y="413" width="144" height="26"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="18"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-loading">
+                                <rect key="frame" x="178" y="400.66666666666669" width="37" height="51"/>
+                                <color key="color" systemColor="systemGrayColor"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="favorites-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="favorites-collection" firstAttribute="leading" secondItem="favorites-view" secondAttribute="leading" id="favorites-collection-leading"/>
+                            <constraint firstAttribute="trailing" secondItem="favorites-collection" secondAttribute="trailing" id="favorites-collection-trailing"/>
+                            <constraint firstAttribute="bottom" secondItem="favorites-collection" secondAttribute="bottom" id="favorites-collection-bottom"/>
+                            <constraint firstItem="favorites-empty-label" firstAttribute="centerX" secondItem="favorites-view" secondAttribute="centerX" id="favorites-empty-centerX"/>
+                            <constraint firstItem="favorites-empty-label" firstAttribute="centerY" secondItem="favorites-view" secondAttribute="centerY" id="favorites-empty-centerY"/>
+                            <constraint firstItem="favorites-loading" firstAttribute="centerX" secondItem="favorites-view" secondAttribute="centerX" id="favorites-loading-centerX"/>
+                            <constraint firstItem="favorites-loading" firstAttribute="centerY" secondItem="favorites-view" secondAttribute="centerY" id="favorites-loading-centerY"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="collectionView" destination="favorites-collection" id="favorites-collection-outlet"/>
+                        <outlet property="emptyStateLabel" destination="favorites-empty-label" id="favorites-empty-outlet"/>
+                        <outlet property="loadingIndicator" destination="favorites-loading" id="favorites-loading-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="favorites-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="700"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="F33-4a-fPb">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="TmP-HT-iKV" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="MJj-CW-WXt">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="iCm-3n-5ch"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Zov-pY-ueR" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-60.305343511450381" y="-6.3380281690140849"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
